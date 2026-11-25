@@ -1,68 +1,87 @@
-//шаблон для выполнения лабораторной работы #1 по курсу "Основы программирования"
-//подробную информацию см. readme.md
-//Кирилл Егоров, ННГУ, 2024, переработано в 2026
+// РЁР°Р±Р»РѕРЅ РґР»СЏ РІС‹РїРѕР»РЅРµРЅРёСЏ Р»Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ СЂР°Р±РѕС‚С‹ в„– 1 РїРѕ РєСѓСЂСЃСѓ В«РћСЃРЅРѕРІС‹ РїСЂРѕРіСЂР°РјРјРёСЂРѕРІР°РЅРёСЏВ».
+// РџРѕРґСЂРѕР±РЅСѓСЋ РёРЅС„РѕСЂРјР°С†РёСЋ СЃРј. РІ readme.md.
+// РљРёСЂРёР»Р» Р•РіРѕСЂРѕРІ, РќРќР“РЈ, 2024. РџРµСЂРµСЂР°Р±РѕС‚Р°РЅРѕ РІ 2026 РіРѕРґСѓ.
 
 #include "sortings.h"
 
 int main() {
-	const int* baseArray;	//основной массив - заполняется значениями один раз в начале выполнения программы
-	int* currentArray;	//текущая копия массива
-	int arraySize = 0;	//размер массива
-	clock_t start, end;	//переменные для измерения времени выполнения функции сортировки
+    // РСЃС…РѕРґРЅС‹Р№ РјР°СЃСЃРёРІ. Р—Р°РїРѕР»РЅСЏРµС‚СЃСЏ РѕРґРёРЅ СЂР°Р· РІ РЅР°С‡Р°Р»Рµ РїСЂРѕРіСЂР°РјРјС‹.
+    const int* baseArray;
 
-	double times[5];	//массив, хранящий времена выполнения функций сортировки
-	char** names;	//двумерный массив названий сортировок - добавлёем название после выполнения каждого следующего алгоритма
-	//не забудьте выделить память для массива названий!
+    // Р Р°Р±РѕС‡Р°СЏ РєРѕРїРёСЏ РјР°СЃСЃРёРІР°. РРјРµРЅРЅРѕ РµС‘ СЃРѕСЂС‚РёСЂСѓРµС‚ РєР°Р¶РґС‹Р№ Р°Р»РіРѕСЂРёС‚Рј.
+    int* currentArray;
+    int arraySize = 0;
 
-	printf("Enter size of the array, please: ");
-	scanf_s("%d", & arraySize);
+    // РњРѕРјРµРЅС‚С‹ РЅР°С‡Р°Р»Р° Рё РѕРєРѕРЅС‡Р°РЅРёСЏ СЃРѕСЂС‚РёСЂРѕРІРєРё.
+    clock_t start, end;
 
-	baseArray = generateArray(arraySize);
-	currentArray = (int*)malloc(arraySize * sizeof(int));
-	copyArray(baseArray, currentArray, arraySize);
+    // Р’СЂРµРјСЏ СЂР°Р±РѕС‚С‹ РєР°Р¶РґРѕРіРѕ Р°Р»РіРѕСЂРёС‚РјР° РІ СЃРµРєСѓРЅРґР°С….
+    double times[5];
 
-	//bubblesort
-	start = clock();
-	bubbleSort(currentArray, arraySize);
-	end = clock();
-	double timeBubble = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timeBubble);
-	//добавить данные в массивы times, names!
+    // РќР°Р·РІР°РЅРёСЏ СЃРѕСЂС‚РёСЂРѕРІРѕРє. РќР°Р·РІР°РЅРёРµ Рё РІСЂРµРјСЏ РѕРґРЅРѕР№ СЃРѕСЂС‚РёСЂРѕРІРєРё
+    // Р·Р°РїРёСЃС‹РІР°СЋС‚СЃСЏ РІ names Рё times РїРѕРґ РѕРґРЅРёРј Рё С‚РµРј Р¶Рµ РёРЅРґРµРєСЃРѕРј.
+    char** names;
+    // РќРµ Р·Р°Р±СѓРґСЊС‚Рµ РІС‹РґРµР»РёС‚СЊ РїР°РјСЏС‚СЊ РґР»СЏ РјР°СЃСЃРёРІР° РЅР°Р·РІР°РЅРёР№!
 
-	copyArray(baseArray, currentArray, arraySize);
+    printf("Р’РІРµРґРёС‚Рµ СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР°: ");
+    scanf_s("%d", &arraySize);
 
-	//mergeSortRec
-	start = clock();
-	mergeSortRec(currentArray, arraySize);
-	end = clock();
-	double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSortRec);
-	//добавить данные в массивы times, names!
+    baseArray = generateArray(arraySize);
+    currentArray = (int*)malloc(arraySize * sizeof(int));
+    copyArray(baseArray, currentArray, arraySize);
 
-	copyArray(baseArray, currentArray, arraySize);
+    // РџСѓР·С‹СЂСЊРєРѕРІР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР°
+    start = clock();
+    bubbleSort(currentArray, arraySize);
+    end = clock();
 
-	//mergesort
-	start = clock();
-	mergeSort(currentArray, arraySize);
-	end = clock();
-	double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timemergeSort);
-	//добавить данные в массивы times, names!
+    double timeBubble = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("РџСѓР·С‹СЂСЊРєРѕРІР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР°: %d СЌР»РµРјРµРЅС‚РѕРІ, %.6f СЃ\n",
+           arraySize, timeBubble);
+    // Р”РѕР±Р°РІРёС‚СЊ РІСЂРµРјСЏ РІ times, Р° РЅР°Р·РІР°РЅРёРµ СЃРѕСЂС‚РёСЂРѕРІРєРё РІ names.
 
-	copyArray(baseArray, currentArray, arraySize);
+    // Р’РѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РёСЃС…РѕРґРЅС‹Р№ РїРѕСЂСЏРґРѕРє СЌР»РµРјРµРЅС‚РѕРІ РїРµСЂРµРґ СЃР»РµРґСѓСЋС‰РµР№ СЃРѕСЂС‚РёСЂРѕРІРєРѕР№.
+    copyArray(baseArray, currentArray, arraySize);
 
-	//quicksort
-	start = clock();
-	quickSort(currentArray, arraySize);
-	end = clock();
-	double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
-	printf("Bubble sort on %d elements took %.6f seconds\n", arraySize, timequickSort);
-	//добавить данные в массивы times, names!
+    // Р РµРєСѓСЂСЃРёРІРЅР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР° СЃР»РёСЏРЅРёРµРј
+    start = clock();
+    mergeSortRec(currentArray, arraySize);
+    end = clock();
 
-	//выводим таблицу
-	//printTable(names, times);
-	//сохраняем результаты в файл
-	//saveResults(names, times, "result.txt");
+    double timemergeSortRec = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("Р РµРєСѓСЂСЃРёРІРЅР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР° СЃР»РёСЏРЅРёРµРј: %d СЌР»РµРјРµРЅС‚РѕРІ, %.6f СЃ\n",
+           arraySize, timemergeSortRec);
+    // Р”РѕР±Р°РІРёС‚СЊ РІСЂРµРјСЏ РІ times, Р° РЅР°Р·РІР°РЅРёРµ СЃРѕСЂС‚РёСЂРѕРІРєРё РІ names.
 
-	return 0;
+    copyArray(baseArray, currentArray, arraySize);
+
+    // РЎРѕСЂС‚РёСЂРѕРІРєР° СЃР»РёСЏРЅРёРµРј
+    start = clock();
+    mergeSort(currentArray, arraySize);
+    end = clock();
+
+    double timemergeSort = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("РЎРѕСЂС‚РёСЂРѕРІРєР° СЃР»РёСЏРЅРёРµРј: %d СЌР»РµРјРµРЅС‚РѕРІ, %.6f СЃ\n",
+           arraySize, timemergeSort);
+    // Р”РѕР±Р°РІРёС‚СЊ РІСЂРµРјСЏ РІ times, Р° РЅР°Р·РІР°РЅРёРµ СЃРѕСЂС‚РёСЂРѕРІРєРё РІ names.
+
+    copyArray(baseArray, currentArray, arraySize);
+
+    // Р‘С‹СЃС‚СЂР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР°
+    start = clock();
+    quickSort(currentArray, arraySize);
+    end = clock();
+
+    double timequickSort = ((double)(end - start)) / CLOCKS_PER_SEC;
+    printf("Р‘С‹СЃС‚СЂР°СЏ СЃРѕСЂС‚РёСЂРѕРІРєР°: %d СЌР»РµРјРµРЅС‚РѕРІ, %.6f СЃ\n",
+           arraySize, timequickSort);
+    // Р”РѕР±Р°РІРёС‚СЊ РІСЂРµРјСЏ РІ times, Р° РЅР°Р·РІР°РЅРёРµ СЃРѕСЂС‚РёСЂРѕРІРєРё РІ names.
+
+    // Р’С‹РІРѕРґРёРј С‚Р°Р±Р»РёС†Сѓ СЂРµР·СѓР»СЊС‚Р°С‚РѕРІ.
+    // printTable(names, times);
+
+    // РЎРѕС…СЂР°РЅСЏРµРј СЂРµР·СѓР»СЊС‚Р°С‚С‹ РІ С„Р°Р№Р».
+    // saveResults(names, times, "result.txt");
+
+    return 0;
 }
