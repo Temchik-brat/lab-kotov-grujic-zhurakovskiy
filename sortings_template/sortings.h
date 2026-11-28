@@ -55,6 +55,8 @@ void printTable(char** names, double* times) {
 
 // Пузырьковая сортировка
 void bubbleSort(int* array, int arraySize) {
+    printf("Пузырьковая сортировка. Размер массива: %d\n", arraySize);
+
     for (int i = 0; i < arraySize - 1; i++) {
         int flag = 0;
         for (int j = 0; j < arraySize - i - 1; j++) {
@@ -79,7 +81,48 @@ void mergeSortRec(int* array, int arraySize) {
 // Сортировка слиянием (итеративный вариант)
 void mergeSort(int* array, int arraySize) {
     printf("Итеративная сортировка слиянием. Размер массива: %d\n", arraySize);
+
+
+    int* temp = (int*)malloc(arraySize * sizeof(int));
+
+    for (int width = 1; width < arraySize; width *= 2) {
+        for (int i = 0; i < arraySize; i += 2 * width) {
+
+            int left = i;
+            int mid = i + width;
+            int right = i + 2 * width;
+
+            if (mid > arraySize)
+                mid = arraySize;
+
+            if (right > arraySize)
+                right = arraySize;
+
+            int a = left;
+            int b = mid;
+            int k = left;
+
+            while (a < mid && b < right) {
+                if (array[a] <= array[b])
+                    temp[k++] = array[a++];
+                else
+                    temp[k++] = array[b++];
+            }
+
+            while (a < mid)
+                temp[k++] = array[a++];
+
+            while (b < right)
+                temp[k++] = array[b++];
+
+            for (int j = left; j < right; j++)
+                array[j] = temp[j];
+        }
+    }
+
+    free(temp);
 }
+   
 
 // Быстрая сортировка
 void quickSort(int* array, int arraySize) {
