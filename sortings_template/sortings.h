@@ -38,7 +38,7 @@ void printArray(int* array, int arraySize) {
     }
 }
 
-// Сохраняет результаты сортировок в файл.
+// Сохраняет результаты сортировок в файл. 
 void saveResults(char** names, double* times, char** fileName) {
     
 }
@@ -53,7 +53,7 @@ void printTable(char** names, double* times) {
 // Замени printf в каждой функции кодом соответствующей сортировки.
 // Для сортировки по своему варианту создай ещё одну функцию по этому образцу.
 
-// Пузырьковая сортировка
+// Пузырьковая сортировка   (Лазар)
 void bubbleSort(int* array, int arraySize) {
 
     for (int i = 0; i < arraySize - 1; i++) {
@@ -72,12 +72,21 @@ void bubbleSort(int* array, int arraySize) {
     }
 }
 
-// Сортировка слиянием (рекурсивный вариант)
+// Сортировка слиянием (рекурсивный вариант)    (Андрей)
 void mergeSortRec(int* array, int arraySize) {
     printf("Рекурсивная сортировка . Размер массива: %d\n", arraySize);
+
+    if (arraySize <= 1) {
+        return;
+    }
+
+    int mid = arraySize / 2;
+
+    mergeSortRec(array, mid);
+    mergeSortRec(array + mid, arraySize - mid);
 }
 
-// Сортировка слиянием (итеративный вариант)
+// Сортировка слиянием (итеративный вариант)    (Лазар)
 void mergeSort(int* array, int arraySize) {
     
 
@@ -122,7 +131,7 @@ void mergeSort(int* array, int arraySize) {
 }
    
 
-// Быстрая сортировка
+// Быстрая сортировка    (Андрей)
 void quickSort(int* array, int arraySize) {
     printf("Быстрая сортировка. Размер массива: %d\n", arraySize);
 }
