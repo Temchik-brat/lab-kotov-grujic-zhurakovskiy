@@ -40,7 +40,7 @@ void printArray(int* array, int arraySize) {
 
 // Сохраняет результаты сортировок в файл.
 void saveResults(char** names, double* times, char** fileName) {
-    // Эту функцию нужно реализовать самостоятельно.
+    
 }
 
 // Выводит таблицу результатов на экран.
@@ -55,7 +55,6 @@ void printTable(char** names, double* times) {
 
 // Пузырьковая сортировка
 void bubbleSort(int* array, int arraySize) {
-    printf("Пузырьковая сортировка. Размер массива: %d\n", arraySize);
 
     for (int i = 0; i < arraySize - 1; i++) {
         int flag = 0;
@@ -75,13 +74,12 @@ void bubbleSort(int* array, int arraySize) {
 
 // Сортировка слиянием (рекурсивный вариант)
 void mergeSortRec(int* array, int arraySize) {
-    printf("Рекурсивная сортировка слиянием. Размер массива: %d\n", arraySize);
+    printf("Рекурсивная сортировка . Размер массива: %d\n", arraySize);
 }
 
 // Сортировка слиянием (итеративный вариант)
 void mergeSort(int* array, int arraySize) {
-    printf("Итеративная сортировка слиянием. Размер массива: %d\n", arraySize);
-
+    
 
     int* temp = (int*)malloc(arraySize * sizeof(int));
 
