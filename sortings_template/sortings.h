@@ -38,21 +38,19 @@ void printArray(int* array, int arraySize) {
     }
 }
 
-// Сохраняет результаты сортировок в файл.
-void saveResults(char** names, double* times, int count, char* fileName) {
-
+// Сохраняет результаты сортировок в файл. (Лазар)
+void saveResults(char** names, double* times, const char* fileName) {
     FILE* file;
     if (fopen_s(&file, fileName, "w") != 0 || file == NULL) {
         printf("Greska pri otvaranju fajla!\n");
         return;
     }
 
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < 4; i++) { // ili 5 kada dodate 5. algoritam
         fprintf(file, "%s: %.6f seconds\n", names[i], times[i]);
     }
 
     fclose(file);
-
     printf("Rezultati su sacuvani u fajl %s\n", fileName);
 }
 
