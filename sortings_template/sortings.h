@@ -56,7 +56,15 @@ void saveResults(char** names, double* times, const char* fileName) {
 
 // Выводит таблицу результатов на экран. (АНДРЕЙ)
 void printTable(char** names, double* times) {
-    // Эту функцию нужно реализовать самостоятельно.
+    printf("------------------------------------------\n");
+    printf("%-25s | %s\n", "Сортировка", "Время (сек.)");
+    printf("------------------------------------------\n");
+
+    for (int i = 0; i < 5; i++) {
+        printf("%-25s | %.6f\n", names[i], times[i]);
+    }
+
+    printf("------------------------------------------\n");
 }
 
 // Алгоритмы сортировки
@@ -88,14 +96,10 @@ void mergeSortRec(int* array, int arraySize) {
     if (arraySize <= 1) {
         return;
     }
-
     int mid = arraySize / 2;
-
     mergeSortRec(array, mid);
     mergeSortRec(array + mid, arraySize - mid);
-
     int* tempArray = (int*)malloc(arraySize * sizeof(int));
-
     int left = 0;
     int right = mid;
     int k = 0;
