@@ -5,7 +5,7 @@
 
 // Вспомогательные функции
 
-// Создаёт массив и заполняет его случайными целыми числами от 0 до 99. (АРТУР)
+// Создаёт массив и заполняет его случайными целыми числами от 0 до 99. (уже реализована)
 int* generateArray(int arraySize) {
     // Инициализируем генератор случайных чисел.
     srand(time(NULL));
@@ -24,14 +24,14 @@ int* generateArray(int arraySize) {
     return arrTemp;
 }
 
-// Копирует элементы из исходного массива baseArray в рабочий массив currentArray. (АНДЕРЕЙ)
+// Копирует элементы из исходного массива baseArray в рабочий массив currentArray. (уже реализована)
 void copyArray(int* baseArray, int* currentArray, int size) {
     for (int i = 0; i < size; i++) {
         currentArray[i] = baseArray[i];
     }
 }
 
-// Выводит на экран индекс и значение каждого элемента массива. (АРТУР)
+// Выводит на экран индекс и значение каждого элемента массива. (уже раелизована)
 void printArray(int* array, int arraySize) {
     for (int i = 0; i < arraySize; i++) {
         printf("%d: %d\n", i, array[i]);
@@ -85,8 +85,6 @@ void bubbleSort(int* array, int arraySize) {
 
 // Сортировка слиянием (рекурсивный вариант)    (АНДРЕЙ)
 void mergeSortRec(int* array, int arraySize) {
-    printf("Рекурсивная сортировка . Размер массива: %d\n", arraySize);
-
     if (arraySize <= 1) {
         return;
     }
@@ -95,7 +93,19 @@ void mergeSortRec(int* array, int arraySize) {
 
     mergeSortRec(array, mid);
     mergeSortRec(array + mid, arraySize - mid);
+
+    int* tempArray = (int*)malloc(arraySize * sizeof(int));
+
+    if (tempArray == NULL) {
+        printf("Ошибка\n");
+        exit(EXIT_FAILURE);
+    }
+
+    int left = 0;
+    int right = mid;
+    int k = 0;
 }
+    
 
 // Сортировка слиянием (итеративный вариант)    (ЛАЗАР)
 void mergeSort(int* array, int arraySize) {
@@ -144,6 +154,38 @@ void mergeSort(int* array, int arraySize) {
 
 // Быстрая сортировка    (АНДРЕЙ)
 void quickSort(int* array, int arraySize) {
-    printf("Быстрая сортировка. Размер массива: %d\n", arraySize);
 
-}
+    if (arraySize <= 1) {
+        return;
+    }
+
+    int pivot = array[(arraySize - 1) / 2];
+    int l = 0, r = arraySize - 1;
+
+    while (l <= r) {
+        while (array[l] < pivot) {
+            l++;
+        }
+
+        while (array[r] > pivot) {
+            r--;
+        }
+
+        if (l <= r) {
+            int temp = array[l];
+            array[l] = array[r];
+            array[r] = temp;
+
+            l++;
+            r--;
+        }
+    }
+
+    if (r > 0) {
+        quickSort(array, r + 1);
+    }
+
+    if (l < arraySize - 1) {
+        quickSort(array + l, arraySize - l);
+    }
+}   
