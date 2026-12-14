@@ -96,14 +96,35 @@ void mergeSortRec(int* array, int arraySize) {
 
     int* tempArray = (int*)malloc(arraySize * sizeof(int));
 
-    if (tempArray == NULL) {
-        printf("Ошибка\n");
-        exit(EXIT_FAILURE);
-    }
-
     int left = 0;
     int right = mid;
     int k = 0;
+    while (left < mid && right < arraySize) {
+        if (array[left] <= array[right]) {
+            tempArray[k] = array[left];
+            left++;
+        }
+        else {
+            tempArray[k] = array[right];
+            right++;
+        }
+        k++;
+    }
+    while (left < mid) {
+        tempArray[k] = array[left];
+        left++;
+        k++;
+    }
+    while (right < arraySize) {
+        tempArray[k] = array[right];
+        right++;
+        k++;
+    }
+    for (int i = 0; i < arraySize; i++) {
+        array[i] = tempArray[i];
+    }
+
+    free(tempArray);
 }
     
 
@@ -154,41 +175,32 @@ void mergeSort(int* array, int arraySize) {
 
 // Быстрая сортировка    (АНДРЕЙ)
 void quickSort(int* array, int arraySize) {
-
-    if (arraySize <= 1) {
-        return;
-    }
-
     int pivot = array[(arraySize - 1) / 2];
-    int l = 0, r = arraySize - 1;
-
-    while (l <= r) {
-        while (array[l] < pivot) {
-            l++;
+    int left = 0;
+    int right = arraySize - 1;
+    while (left <= right) {
+        while (array[left] < pivot) {
+            left++;
         }
-
-        while (array[r] > pivot) {
-            r--;
+        while (array[right] > pivot) {
+            right--;
         }
+        if (left <= right) {
+            int temp = array[left];
+            array[left] = array[right];
+            array[right] = temp;
 
-        if (l <= r) {
-            int temp = array[l];
-            array[l] = array[r];
-            array[r] = temp;
-
-            l++;
-            r--;
+            left++;
+            right--;
         }
     }
-
-    if (r > 0) {
-        quickSort(array, r + 1);
+    if (right > 0) {
+        quickSort(array, right + 1);
     }
-
-    if (l < arraySize - 1) {
-        quickSort(array + l, arraySize - l);
+    if (left < arraySize - 1) {
+        quickSort(array + left, arraySize - left);
     }
-}   
+}
 // Сортировка выбором    (АРТУР)
 void selectionSort(int* array, int arraySize) {
 
@@ -207,4 +219,5 @@ void selectionSort(int* array, int arraySize) {
             array[minIndex] = temp;
         }
     }
+
 }
