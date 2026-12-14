@@ -5,7 +5,7 @@
 
 // Вспомогательные функции
 
-// Создаёт массив и заполняет его случайными целыми числами от 0 до 99.
+// Создаёт массив и заполняет его случайными целыми числами от 0 до 99. (АРТУР)
 int* generateArray(int arraySize) {
     // Инициализируем генератор случайных чисел.
     srand(time(NULL));
@@ -24,21 +24,21 @@ int* generateArray(int arraySize) {
     return arrTemp;
 }
 
-// Копирует элементы из исходного массива baseArray в рабочий массив currentArray.
+// Копирует элементы из исходного массива baseArray в рабочий массив currentArray. (АНДЕРЕЙ)
 void copyArray(int* baseArray, int* currentArray, int size) {
     for (int i = 0; i < size; i++) {
         currentArray[i] = baseArray[i];
     }
 }
 
-// Выводит на экран индекс и значение каждого элемента массива.
+// Выводит на экран индекс и значение каждого элемента массива. (АРТУР)
 void printArray(int* array, int arraySize) {
     for (int i = 0; i < arraySize; i++) {
         printf("%d: %d\n", i, array[i]);
     }
 }
 
-// Сохраняет результаты сортировок в файл. (Лазар)
+// Сохраняет результаты сортировок в файл. (ЛАЗАР)
 void saveResults(char** names, double* times, const char* fileName) {
     FILE* file;
     if (fopen_s(&file, fileName, "w") != 0 || file == NULL) {
@@ -54,7 +54,7 @@ void saveResults(char** names, double* times, const char* fileName) {
     printf("Rezultati su sacuvani u fajl %s\n", fileName);
 }
 
-// Выводит таблицу результатов на экран.
+// Выводит таблицу результатов на экран. (АНДРЕЙ)
 void printTable(char** names, double* times) {
     // Эту функцию нужно реализовать самостоятельно.
 }
@@ -64,7 +64,7 @@ void printTable(char** names, double* times) {
 // Замени printf в каждой функции кодом соответствующей сортировки.
 // Для сортировки по своему варианту создай ещё одну функцию по этому образцу.
 
-// Пузырьковая сортировка   (Лазар)
+// Пузырьковая сортировка   (ЛАЗАР)
 void bubbleSort(int* array, int arraySize) {
 
     for (int i = 0; i < arraySize - 1; i++) {
@@ -83,7 +83,7 @@ void bubbleSort(int* array, int arraySize) {
     }
 }
 
-// Сортировка слиянием (рекурсивный вариант)    (Андрей)
+// Сортировка слиянием (рекурсивный вариант)    (АНДРЕЙ)
 void mergeSortRec(int* array, int arraySize) {
     printf("Рекурсивная сортировка . Размер массива: %d\n", arraySize);
 
@@ -97,7 +97,7 @@ void mergeSortRec(int* array, int arraySize) {
     mergeSortRec(array + mid, arraySize - mid);
 }
 
-// Сортировка слиянием (итеративный вариант)    (Лазар)
+// Сортировка слиянием (итеративный вариант)    (ЛАЗАР)
 void mergeSort(int* array, int arraySize) {
     
 
@@ -142,7 +142,8 @@ void mergeSort(int* array, int arraySize) {
 }
    
 
-// Быстрая сортировка    (Андрей)
+// Быстрая сортировка    (АНДРЕЙ)
 void quickSort(int* array, int arraySize) {
     printf("Быстрая сортировка. Размер массива: %d\n", arraySize);
+
 }
