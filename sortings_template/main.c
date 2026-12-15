@@ -3,8 +3,12 @@
 // Кирилл Егоров, ННГУ, 2024. Переработано в 2026 году.
 
 #include "sortings.h"
+#include <windows.h>
+
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     // Исходный массив. Заполняется один раз в начале программы.
     int* baseArray;
 
@@ -25,7 +29,7 @@ int main() {
     // Не забудьте выделить память для массива названий!
 
     printf("Введите размер массива: ");
-    if (scanf("%d", &arraySize) != 1 || arraySize <= 0) {
+    if (scanf_s("%d", &arraySize) != 1 || arraySize <= 0) {
        printf("Некорректный размер массива\n");
        free(names);
        return 1;
